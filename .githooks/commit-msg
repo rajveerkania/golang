@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+
+# The file containing the commit message
+MSG_FILE=$1
+
+# Regex for Conventional Commits
+VALID_PATTERN="^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\(.+\))?: .+"
+
+if ! grep -iqE "$VALID_PATTERN" "$MSG_FILE"; then
+    echo "❌ ERROR: Commit message blocked!"
+    echo "Your commit message must follow the Conventional Commits format."
+    echo "Examples:"
+    echo "  feat: added jwt authentication"
+    echo "  fix: resolved unique constraint database error"
+    exit 1
+fi

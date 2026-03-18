@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+
+# Check if we have an env file and a key
+if [ -f .env ] && [ -f .env.key ]; then
+    KEY=$(cat .env.key)
+    
+    # Encrypt the .env file to .env.enc using AES-256-CBC
+    openssl enc -aes-256-cbc -salt -pbkdf2 -in .env -out .env.enc -pass pass:"$KEY"
+    
+    # Add the newly encrypted file to the staging area so it gets committed
+    git add .env.enc
+    
+    echo "🔒 Security: .env automatically encrypted to .env.enc"
+elif [ ! -f .env.key ] && [ -f .env ]; then
+    echo "⚠️ WARNING: .env found but .env.key is missing! Cannot encrypt secrets."
+    exit 1
+fi

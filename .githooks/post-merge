@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+
+# Check if the encrypted file and the key exist
+if [ -f .env.enc ] && [ -f .env.key ]; then
+    KEY=$(cat .env.key)
+    
+    # Decrypt the .env.enc file back into the local .env file
+    openssl enc -d -aes-256-cbc -pbkdf2 -in .env.enc -out .env -pass pass:"$KEY"
+    
+    echo "🔓 Security: .env.enc successfully decrypted to local .env"
+fi

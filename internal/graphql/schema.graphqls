@@ -1,0 +1,38 @@
+type User {
+  id: ID!
+  name: String!
+  email: String!
+  role: String!
+}
+
+type Asset {
+  id: ID!
+  hostname: String!
+  ipAddress: String!
+  userId: ID!
+}
+
+type Vulnerability {
+  id: ID!
+  assetId: ID!
+  title: String!
+  severity: String!
+  status: String!
+}
+
+type Query {
+  getUser(id: ID!): User
+  getAssetsByUser(userId: ID!): [Asset!]!
+  getAssetVulnerabilities(assetId: ID!): [Vulnerability!]!
+}
+
+type Mutation {
+  createUser(name: String!, email: String!, role: String!): User!
+  createAsset(hostname: String!, ipAddress: String!, userId: ID!): Asset!
+  createVulnerability(
+    assetId: String!
+    title: String!
+    severity: String!
+    status: String!
+  ): Vulnerability!
+}
